@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/about",
     "/academics",
     "/news",
+    "/publication",
     "/contact",
   ].map((route) => ({ url: `${BASE}${route}` }));
 

@@ -20,7 +20,7 @@ Green still does the heavy lifting and gold still crowns the moments that matter
 - Green-forward and committed, now expressed through full evergreen structural sections alternating with coconut and leaf-tint grounds, not a timid accent on white.
 - Gold narrowed to fine detail: labels, numerals, dots, rings, and exactly one gold CTA on an evergreen ground.
 - Instrument Serif carries every headline; Hanken Grotesk carries everything else.
-- The eyebrow kicker (tracked uppercase label above a heading) is an embraced signature device, not a thing to avoid.
+- No eyebrow kickers: headings carry their own weight, with no tracked uppercase label above them.
 - Depth and interest come from organic blob masks, thin gold rings, soft radial glows, pill shapes, and big rounded section tops: all 2D, GPU-cheap, calm.
 - Energy from photography, warm color massing, and considered motion, never from visual noise.
 - Human and warm at every touchpoint; contact always one step away.
@@ -38,7 +38,7 @@ Colors are **canonical by hex**. The values below are the single source of truth
 |---|---|---|
 | Evergreen | `#0E3D2B` | Deepest green. Full structural sections (the admissions band, the footer), the nav logo mark, and serif display headlines on light ground. The "committed green" mass. |
 | Palm | `#1E7A55` | Mid green. Interactive: links, the primary pill CTA, italic serif emphasis words, small accents and dots, all on light grounds only. This is `--primary`. |
-| Piña Gold | `#DDAF3C` | Gold. Fine detail only: eyebrow labels, serif step numbers (01/02/03), bullet dots, thin ring/underline linework, and exactly one gold pill CTA when it sits on an evergreen ground. Never fills large areas, never gradients, never large text unless contrast-verified. |
+| Piña Gold | `#DDAF3C` | Gold. Fine detail only: small labels on evergreen, serif step numbers (01/02/03), bullet dots, thin ring/underline linework, and exactly one gold pill CTA when it sits on an evergreen ground. Never fills large areas, never gradients, never large text unless contrast-verified. |
 | Leaf Tint | `#EDF3ED` | Pale green wash. Alternate section ground (for example, Contact) to break up coconut without going full evergreen. `#F1F6F1` is an even lighter hover wash on rows. |
 | Coconut | `#FBFAF6` | The default canvas and page background. Warm off-white, never stark white. |
 | Ink | `#16221B` | Primary body and text ink, a green-tinted near-black. |
@@ -58,7 +58,7 @@ This palette runs with almost no contrast headroom. Several pairings that look s
 | Palm `#1E7A55` text on Coconut `#FBFAF6` | 5.06 | PASS |
 | Palm text on Leaf Tint `#EDF3ED` | 4.70 | PASS, barely |
 | White/Coconut text on Palm `#1E7A55` | 4.59 | PASS, barely (the primary CTA) |
-| Piña Gold on Coconut/Leaf as text (eyebrows, numbers, dots) | 1.97 | FAIL |
+| Piña Gold on Coconut/Leaf as text (labels, numbers, dots) | 1.97 | FAIL |
 | Palm on Evergreen (italic emphasis word, dots) | 2.31 | FAIL |
 | Light text at alpha 0.5 on Evergreen (footer copyright, back-to-top style links) | 3.86 | FAIL |
 
@@ -80,7 +80,7 @@ And the surviving principle from the first Grove is now load-bearing, not decora
 
 **Display, all headings: `Instrument Serif`**, weight 400 only, both roman and italic. Scale via size, never weight; it has no bold to fall back on. Used for every headline, section heading, card title (above the size floor below), big pull-quotes, and the serif step numbers (01/02/03). An italic word set in Palm marks emotional emphasis inside a headline (for example, "growing toward *tomorrow*") **on light grounds only**; on evergreen grounds emphasis switches to gold or light `#E9F1EA` per the contrast law in Section 2. Letter-spacing sits near zero to slightly negative at large sizes; headlines use `text-wrap: balance`.
 
-**Body, UI, and labels: `Hanken Grotesk`**, weights 300 to 700. Body text runs 15 to 18px at a line-height of about 1.6 to 1.7: a rounded humanist sans chosen for warmth. It carries all prose, navigation, buttons, tags, and the eyebrow labels. Cap body measure at 65 to 75 characters per line for readability.
+**Body, UI, and labels: `Hanken Grotesk`**, weights 300 to 700. Body text runs 15 to 18px at a line-height of about 1.6 to 1.7: a rounded humanist sans chosen for warmth. It carries all prose, navigation, buttons, tags, and small labels. Cap body measure at 65 to 75 characters per line for readability.
 
 **Mono:** an existing mono (Geist Mono or `ui-monospace`) is kept only for spec-sheet and internal documentation captions. It is not a brand voice and never appears in site copy.
 
@@ -92,23 +92,19 @@ Instrument Serif is a light, single-weight, high-contrast display face. Its hair
 - **Headings and card titles below that floor use Hanken Grotesk semibold**, not the serif.
 - "Scale via size, not weight" applies only within the serif's display range; it cannot rescue a small card title, since there is no bold 400-only fallback. Small titles are sans by rule, not by exception.
 
-### The eyebrow-kicker device
-
-Uppercase, about 12.5px, letter-spacing about 0.22em, weight 600, set in Piña Gold on evergreen or Palm on light ground, used as a section kicker above a heading. This is an embraced signature device: it appears above most section headings, not something to be rationed. If an eyebrow needs a separator (for example, between a category and a location), use spacing, a thin rule element, or a small styled dot span, never the interpunct character (`·`); the house copy rule banning mid dots stays in force for every use of this device.
-
 ### Hierarchy
 
 - **Display** (Instrument Serif, up to about 4 to 5rem via `clamp()`): hero headlines and page titles. `text-wrap: balance`.
 - **Headline** (Instrument Serif, at or above the 24px floor): section headings.
 - **Title** (Instrument Serif at or above the floor, or Hanken Grotesk semibold below it): sub-section and card headings, per the size floor rule above.
 - **Body** (Hanken Grotesk regular, 15 to 18px, line-height 1.6 to 1.7): prose; cap measure at 65 to 75ch; Ink on Coconut or Leaf Tint, contrast at or above 4.5:1.
-- **Label** (Hanken Grotesk medium, small): buttons, tags, nav, and the eyebrow-kicker.
+- **Label** (Hanken Grotesk medium, small): buttons, tags, nav, and small in-content labels (page numbers, dates).
 
 ### Named Rules
 
 **The Serif-as-Display Rule (replaces the old Serif-as-Spice Rule).** Instrument Serif now carries **all** headlines, not an occasional flourish; Hanken Grotesk is the body and UI workhorse. An italic Palm word inside a serif headline marks emphasis, on light grounds only. Below the roughly-24px size floor, headings switch to Hanken Grotesk semibold rather than shrinking the serif.
 
-**The Eyebrow-Kicker Rule (new).** The tracked-uppercase gold or Palm eyebrow above a section heading is an embraced signature device, used deliberately across most sections. It never uses the interpunct (`·`) as an internal separator; use spacing, a thin rule, or a styled dot element instead.
+**No Eyebrow Kickers (replaces the Eyebrow-Kicker Rule).** No tracked-uppercase eyebrow or kicker label above a heading, gold or Palm. The heading carries its own weight. Legacy eyebrows on existing pages are removed when those sections are next touched; new sections never add one. Small tracked labels inside content (a page number, a date) are not eyebrows.
 
 ## 4. Surface, Elevation and Shape
 
@@ -135,7 +131,7 @@ The canvas alternates across three registers rather than staying uniformly white
 Motion in this system is **restrained, two-dimensional choreography only.** There is no true-3D or WebGL motion register; depth comes from the Soft-Geometry shapes in Section 4, not from perspective or camera movement.
 
 - **Hero:** headline lines slide up and fade, staggered about 80ms apart; the blob-masked hero image scales in from 0.96 with a soft ease; a gold ring draws in around it.
-- **On scroll:** section eyebrows and headings fade and rise once, triggered at roughly 20% of the viewport; sequences like admissions steps or news rows stagger in top-to-bottom.
+- **On scroll:** section headings fade and rise once, triggered at roughly 20% of the viewport; sequences like admissions steps or news rows stagger in top-to-bottom.
 - **On hover:** buttons lift about −2px with a deepened shadow; list rows such as news items nudge about +4px to the right with a Leaf Tint wash.
 - **Easing:** the system has exactly **one canonical named easing**, `--ease-grove: cubic-bezier(0.22, 1, 0.36, 1)`, run over 500 to 700ms. It should read as buttery, never bouncy. Where `app/globals.css` already ships another named ease (`--ease-out-expo`, kept for existing components), `--ease-grove` is the one this document authorizes for brand motion; do not introduce a third.
 - **Reduced motion:** every effect honors `prefers-reduced-motion` with a calm crossfade or a static, fully-legible state. Content is complete and usable before any motion runs, per the Enhancement-Not-Gate Rule.
@@ -153,11 +149,10 @@ Dark mode is its own deliberately designed register, not an automatic inversion 
 
 ## 7. Interior and Long-Form Pages
 
-The reference comp is a single homepage, and its density of serif headlines and eyebrow kickers is tuned for that fold-by-fold, editorial rhythm. On text-dense interior or long-form pages (admissions requirements, policy pages, long-form news articles), that density becomes noise. On those pages:
+The reference comp is a single homepage, and its density of serif headlines is tuned for that fold-by-fold, editorial rhythm. On text-dense interior or long-form pages (admissions requirements, policy pages, long-form news articles), that density becomes noise. On those pages:
 
-- Reduce eyebrow-kicker frequency; reserve it for genuine section breaks, not every subheading.
 - Lean harder on Hanken Grotesk for headings below the Instrument Serif size floor rather than forcing serif everywhere a heading appears.
-- Keep the same palette, contrast law, and motion discipline as the rest of the site; only the density of display typography and kickers changes.
+- Keep the same palette, contrast law, and motion discipline as the rest of the site; only the density of display typography changes.
 
 ## 8. Components
 
@@ -167,7 +162,7 @@ No component library exists yet beyond the base shadcn set; components will be d
 - A single **gold pill CTA**, used at most once per view, reserved for an evergreen ground per the contrast law.
 - Warm Coconut and Leaf Tint cards separated by tone, not permanent shadow, with a soft shadow appearing only on hover or focus.
 - Inputs with a Palm focus ring.
-- A navigation that keeps the eyebrow-style "Contact" or "Inquire Now" path always visible.
+- A navigation that keeps the "Contact" or "Inquire Now" path always visible.
 - A blob-masked image treatment with a thin gold ring accent for featured photography (hero, achievement, and feature-reveal moments).
 - Serif step numerals (01, 02, 03) in Piña Gold for numbered sequences such as an admissions process, always on an evergreen ground per Section 2.
 
@@ -179,12 +174,12 @@ No component library exists yet beyond the base shadcn set; components will be d
 - **Do** verify every color pairing against the Section 2 contrast matrix before shipping it; the system has no headroom to spare.
 - **Do** keep gold as text only on evergreen, and Palm emphasis only on light grounds.
 - **Do** use Instrument Serif for every headline at or above the roughly-24px floor, and Hanken Grotesk semibold for anything smaller.
-- **Do** use the eyebrow-kicker device above section headings as a deliberate, embraced signature, without a mid dot separator.
+- **Don't** put an eyebrow or kicker label above a heading; the heading carries its own weight.
 - **Do** lead with real photography of Guardians, blob-masked with a thin gold ring, as the primary source of warmth and trust.
 - **Do** keep contact one tap or scroll away from any page.
 - **Do** honor `prefers-reduced-motion` with a calm crossfade or instant alternative for every animation.
 - **Do** keep motion restrained, two-dimensional, and built on the single `--ease-grove` easing.
-- **Do** reduce eyebrow and serif density on text-dense interior pages per Section 7.
+- **Do** reduce serif density on text-dense interior pages per Section 7.
 
 ### Don't:
 - **Don't** drift into generic corporate or SaaS gloss: no gradient-blob heroes, sterile stock imagery, or endless identical feature-card grids.
@@ -195,7 +190,7 @@ No component library exists yet beyond the base shadcn set; components will be d
 - **Don't** set Palm as an emphasis word or accent dot on an evergreen ground; it fails contrast there. Use gold or light `#E9F1EA` instead.
 - **Don't** fill, gradient, or tile the gold, or use more than one gold CTA in a single view.
 - **Don't** run headline-weight Instrument Serif below the roughly-24px floor; switch to Hanken Grotesk semibold instead.
-- **Don't** use the interpunct (`·`) or an em dash (—) anywhere in site copy, including inside the eyebrow-kicker device; use commas, periods, colons, or a styled dot element instead.
+- **Don't** use the interpunct (`·`) or an em dash (—) anywhere in site copy, including small labels; use commas, periods, colons, or a styled dot element instead.
 - **Don't** reach for true 3D, perspective transforms, or a WebGL layer for depth; the Soft-Geometry Rule covers depth with shapes, rings, glows, and shadow only.
 - **Don't** apply motion or shape flourishes uniformly to every element; reserve them for genuine section breaks and signature moments so they keep reading as craft, not noise.
 - **Don't** gate content behind a reveal animation, or let motion hurt performance, legibility, or accessibility. Impressive must never cost usable.

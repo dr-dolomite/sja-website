@@ -106,6 +106,7 @@ export const FOOTER_NAV: NavLink[] = [
   { href: "/about", label: "About" },
   { href: "/academics", label: "Academics" },
   { href: "/news", label: "News" },
+  { href: "/publication", label: "Publication" },
   { href: "/admissions", label: "Admissions" },
   { href: "/contact", label: "Contact" },
 ];

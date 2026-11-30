@@ -51,3 +51,7 @@ next-env.d.ts
 
 # superpowers skill artifacts
 /docs/superpowers/
+
+# school paper originals: full-resolution Canva exports stay on disk only
+# (too large for git); the web copies live in public/publication/
+/docs/school-paper/**/original.pdf
