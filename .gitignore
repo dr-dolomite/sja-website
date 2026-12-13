@@ -51,3 +51,6 @@ next-env.d.ts
 
 # superpowers skill artifacts
 /docs/superpowers/
+
+# agent board, task files and briefs
+/.briefs/
